@@ -1,0 +1,33 @@
+modules:
+  jira:adminPage:
+    - key: timesheet-page
+      resource: main
+      resolver:
+        function: resolver
+      title: Timesheet
+      route: timesheet
+
+  function:
+    - key: resolver
+      handler: index.handler
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+  external:
+    fetch:
+      backend:
+        - api.atlassian.com
+        
+        - vedantchaudhari007-1754540621005.atlassian.net
+
+app:
+  id: ari:cloud:ecosystem::app/94e91b9f-f17d-49e1-8d2e-39b99cc1beac
+  runtime:
+    name: nodejs20.x
+
+resources:
+  - key: main
+    path: build
